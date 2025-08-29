@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AHMED x - بريد مؤقت متقدم</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#6366f1">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-title" content="AHMED x">
+</head>
+<body>
+    <div id="particles-js"></div>
+    
+    <header class="header">
+        <div class="container">
+            <h1 class="logo">
+                <i class="fas fa-envelope-open-text"></i>
+                AHMED x
+            </h1>
+            <button id="themeToggle" class="theme-toggle" aria-label="تبديل الوضع">
+                <i class="fas fa-moon"></i>
+            </button>
+            <p class="tagline">بريد مؤقت متقدم - خارق ومتطور</p>
+        </div>
+    </header>
+
+    <main class="main">
+        <div class="container">
+            <div class="email-generator">
+                <div class="generator-card">
+                    <h2><i class="fas fa-magic"></i> إنشاء بريد مؤقت</h2>
+                    
+                    <div class="options">
+                        <div class="option-group">
+                            <label>نوع البريد:</label>
+                            <select id="emailType">
+                                <option value="random">عشوائي</option>
+                                <option value="custom">مخصص</option>
+                                <option value="professional">مهني</option>
+                                <option value="funny">مضحك</option>
+                            </select>
+                        </div>
+                        
+                        <div class="option-group">
+                            <label>طول البريد:</label>
+                            <select id="emailLength">
+                                <option value="8">8 أحرف</option>
+                                <option value="12">12 أحرف</option>
+                                <option value="16">16 أحرف</option>
+                                <option value="20">20 أحرف</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <button id="generateBtn" class="generate-btn">
+                        <i class="fas fa-sync-alt"></i>
+                        إنشاء بريد جديد
+                    </button>
+
+                    <div class="result" id="result">
+                        <div class="email-display">
+                            <span id="generatedEmail">اضغط على الزر لإنشاء بريد</span>
+                            <button id="copyBtn" class="copy-btn" style="display: none;">
+                                <i class="fas fa-copy"></i>
+                                نسخ
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <!-- قسم رموز التأكيد -->
+                    <div class="verification-section" id="verificationSection" style="display: none;">
+                        <h3><i class="fas fa-key"></i> رموز التأكيد</h3>
+                        
+                        <div class="verification-input">
+                            <label for="verificationCode">رمز التأكيد:</label>
+                            <div class="code-input-group">
+                                <input 
+                                    type="text" 
+                                    id="verificationCode" 
+                                    placeholder="أدخل رمز التأكيد هنا..."
+                                    maxlength="10"
+                                    class="code-input"
+                                >
+                                <button id="checkCodeBtn" class="check-btn">
+                                    <i class="fas fa-check"></i>
+                                    تحقق
+                                </button>
+                            </div>
+                        </div>
+                        
+                        <div class="verification-status" id="verificationStatus"></div>
+                        
+                        <div class="verification-tips">
+                            <h4><i class="fas fa-lightbulb"></i> نصائح:</h4>
+                            <ul>
+                                <li>انسخ البريد المؤقت واستخدمه في الموقع</li>
+                                <li>انتظر رسالة التأكيد في البريد</li>
+                                <li>انسخ رمز التأكيد وأدخله هنا</li>
+                                <li>اضغط "تحقق" للتأكد من صحة الرمز</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="inbox-section" id="inboxSection" style="display: none;">
+                <div class="inbox-header">
+                    <h2><i class="fas fa-inbox"></i> صندوق الرسائل</h2>
+                    <div class="inbox-actions">
+                        <button id="refreshMessagesBtn" class="inbox-btn">
+                            <i class="fas fa-rotate"></i>
+                            تحديث الرسائل
+                        </button>
+                        <button id="sendTestCodeBtn" class="inbox-btn secondary">
+                            <i class="fas fa-paper-plane"></i>
+                            إرسال رمز تجريبي
+                        </button>
+                    </div>
+                </div>
+                <div class="inbox-meta">
+                    <span id="messageCount">0</span> رسالة
+                </div>
+                <div class="messages-list" id="messagesList"></div>
+            </div>
+
+            <div class="features">
+                <div class="feature-card">
+                    <i class="fas fa-shield-alt"></i>
+                    <h3>آمن 100%</h3>
+                    <p>بريد مؤقت لا يترك أثراً</p>
+                </div>
+                
+                <div class="feature-card">
+                    <i class="fas fa-bolt"></i>
+                    <h3>سريع</h3>
+                    <p>إنشاء فوري بدون تسجيل</p>
+                </div>
+                
+                <div class="feature-card">
+                    <i class="fas fa-globe"></i>
+                    <h3>متوافق</h3>
+                    <p>يعمل مع جميع المواقع</p>
+                </div>
+                
+                <div class="feature-card">
+                    <i class="fas fa-infinity"></i>
+                    <h3>غير محدود</h3>
+                    <p>إنشاء بريدات لا نهائية</p>
+                </div>
+            </div>
+
+            <div class="info-section">
+                <h2><i class="fas fa-info-circle"></i> كيف يعمل؟</h2>
+                <div class="steps">
+                    <div class="step">
+                        <div class="step-number">1</div>
+                        <p>اختر نوع البريد المطلوب</p>
+                    </div>
+                    <div class="step">
+                        <div class="step-number">2</div>
+                        <p>اضغط على زر الإنشاء</p>
+                    </div>
+                    <div class="step">
+                        <div class="step-number">3</div>
+                        <p>انسخ البريد واستخدمه</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>AHMED x</h3>
+                    <p>بريد مؤقت متقدم - خارق ومتطور</p>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>تواصل معنا</h4>
+                    <div class="contact-links">
+                        <a href="https://t.me/ALAM93932" target="_blank" rel="noopener noreferrer" class="contact-link">
+                            <i class="fab fa-telegram"></i>
+                            <span>تلكرام - ALAM93932</span>
+                        </a>
+                        
+                        <a href="https://www.facebook.com/a7med.albatar?locale=ar_AR" target="_blank" rel="noopener noreferrer" class="contact-link">
+                            <i class="fab fa-facebook"></i>
+                            <span>فيس بوك - ahmed almzruei</span>
+                        </a>
+                        
+                        <a href="https://wa.me/4917656145468" target="_blank" rel="noopener noreferrer" class="contact-link">
+                            <i class="fab fa-whatsapp"></i>
+                            <span>واتس اب - +49 176 56145468</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2024 AHMED x - جميع الحقوق محفوظة</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js"></script>
+    <script src="script-fixed.js"></script>
+</body>
+</html> 
